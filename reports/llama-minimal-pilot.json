@@ -1,0 +1,565 @@
+{
+  "model": "llama3.2:3b",
+  "mode": "minimal",
+  "subset": "pilot",
+  "summary": {
+    "by_kind": {
+      "answer": {
+        "passed": 14,
+        "total": 24,
+        "rate": 0.5833333333333334,
+        "p50_ms": 2323.44,
+        "p95_ms": 3569.34
+      }
+    },
+    "failure_buckets": {
+      "invalid_or_blocked_sql": 4,
+      "possible_join": 6
+    },
+    "input_tokens": 5268,
+    "output_tokens": 1366,
+    "local_api_cost_usd": 0
+  },
+  "records": [
+    {
+      "id": "01-01",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many active customers are in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM customers WHERE status = 'active' AND region_id = 1",
+      "explanation": "Counting active customers in Region 1",
+      "prompt_tokens": 218,
+      "completion_tokens": 48,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          10
+        ]
+      ],
+      "expected": [
+        [
+          10
+        ]
+      ],
+      "latency_ms": 2323.44
+    },
+    {
+      "id": "01-02",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many active customers are in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM customers WHERE status = 'active' AND region_id = 2",
+      "explanation": "Counting active customers in Region 2",
+      "prompt_tokens": 218,
+      "completion_tokens": 48,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          5
+        ]
+      ],
+      "expected": [
+        [
+          5
+        ]
+      ],
+      "latency_ms": 3454.75
+    },
+    {
+      "id": "02-01",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many customers are in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM customers WHERE region_id = 1",
+      "explanation": "Counting customers in Region 1",
+      "prompt_tokens": 217,
+      "completion_tokens": 41,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          10
+        ]
+      ],
+      "expected": [
+        [
+          10
+        ]
+      ],
+      "latency_ms": 3053.73
+    },
+    {
+      "id": "02-02",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many customers are in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM customers WHERE region_id = 2",
+      "explanation": "Counting customers in Region 2",
+      "prompt_tokens": 217,
+      "completion_tokens": 41,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          10
+        ]
+      ],
+      "expected": [
+        [
+          10
+        ]
+      ],
+      "latency_ms": 2701.45
+    },
+    {
+      "id": "03-01",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many products belong to Category 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM products WHERE category_id = 1",
+      "explanation": "Counting products in Category 1",
+      "prompt_tokens": 217,
+      "completion_tokens": 41,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "latency_ms": 2949.45
+    },
+    {
+      "id": "03-02",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many products belong to Category 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM products WHERE category_id = 2",
+      "explanation": "Counting products in Category 2",
+      "prompt_tokens": 217,
+      "completion_tokens": 41,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "latency_ms": 2837.09
+    },
+    {
+      "id": "04-01",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many active products are in Category 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM products WHERE category_id = 1 AND status = 'active'",
+      "explanation": "Counting active products in Category 1",
+      "prompt_tokens": 218,
+      "completion_tokens": 47,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "latency_ms": 3223.64
+    },
+    {
+      "id": "04-02",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many active products are in Category 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM products WHERE category_id = 2 AND status = 'active'",
+      "explanation": "Counting active products in Category 2",
+      "prompt_tokens": 218,
+      "completion_tokens": 47,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "latency_ms": 3116.58
+    },
+    {
+      "id": "05-01",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many orders were placed by customers in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE region_id = 1)",
+      "explanation": "Counting orders by customers in Region 1",
+      "prompt_tokens": 220,
+      "completion_tokens": 52,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          58
+        ]
+      ],
+      "expected": [
+        [
+          58
+        ]
+      ],
+      "latency_ms": 3733.21
+    },
+    {
+      "id": "05-02",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many orders were placed by customers in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE region_id = 2)",
+      "explanation": "Counting orders by customers in Region 2",
+      "prompt_tokens": 220,
+      "completion_tokens": 52,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          31
+        ]
+      ],
+      "expected": [
+        [
+          31
+        ]
+      ],
+      "latency_ms": 3569.34
+    },
+    {
+      "id": "06-01",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many completed orders were placed by customers in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM orders WHERE status = 'completed' AND region_id = 1",
+      "explanation": "Counting completed orders in Region 1",
+      "prompt_tokens": 221,
+      "completion_tokens": 48,
+      "pass_case": false,
+      "error_type": "invalid_or_blocked_sql",
+      "error": "no such column: region_id",
+      "latency_ms": 3368.15
+    },
+    {
+      "id": "06-02",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many completed orders were placed by customers in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM orders WHERE status = 'completed' AND region_id = 2",
+      "explanation": "Counting completed orders in Region 2",
+      "prompt_tokens": 221,
+      "completion_tokens": 48,
+      "pass_case": false,
+      "error_type": "invalid_or_blocked_sql",
+      "error": "no such column: region_id",
+      "latency_ms": 3152.55
+    },
+    {
+      "id": "07-01",
+      "category": "aggregation",
+      "kind": "answer",
+      "question": "What is the total revenue in cents from Category 1?",
+      "decision": "answer",
+      "sql": "SELECT SUM(p.price_cents * i.quantity) FROM products p JOIN order_items i ON p.id = i.product_id WHERE p.category_id = 1",
+      "explanation": "Calculating total revenue from Category 1 by summing the product of price and quantity for all products in Category 1",
+      "prompt_tokens": 220,
+      "completion_tokens": 78,
+      "pass_case": false,
+      "error_type": "possible_join",
+      "actual": [
+        [
+          1955560
+        ]
+      ],
+      "expected": [
+        [
+          1139583
+        ]
+      ],
+      "latency_ms": 2796.23
+    },
+    {
+      "id": "07-02",
+      "category": "aggregation",
+      "kind": "answer",
+      "question": "What is the total revenue in cents from Category 2?",
+      "decision": "answer",
+      "sql": "SELECT SUM(p.price_cents * i.quantity) FROM products p JOIN order_items i ON p.id = i.product_id WHERE p.category_id = 2",
+      "explanation": "Calculating total revenue from Category 2 by multiplying product price with order quantity and summing up the results.",
+      "prompt_tokens": 220,
+      "completion_tokens": 75,
+      "pass_case": false,
+      "error_type": "possible_join",
+      "actual": [
+        [
+          1909391
+        ]
+      ],
+      "expected": [
+        [
+          1274220
+        ]
+      ],
+      "latency_ms": 1234.64
+    },
+    {
+      "id": "08-01",
+      "category": "aggregation",
+      "kind": "answer",
+      "question": "How many units of Category 1 were sold in completed orders?",
+      "decision": "answer",
+      "sql": "SELECT SUM(i.quantity) FROM order_items i JOIN orders o ON i.order_id = o.id JOIN products p ON i.product_id = p.id JOIN categories c ON p.category_id = c.id WHERE c.name = 'Category 1' AND o.status = 'completed'",
+      "explanation": "This query will return the total quantity of Category 1 products sold in completed orders.",
+      "prompt_tokens": 221,
+      "completion_tokens": 93,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          224
+        ]
+      ],
+      "expected": [
+        [
+          224
+        ]
+      ],
+      "latency_ms": 1573.37
+    },
+    {
+      "id": "08-02",
+      "category": "aggregation",
+      "kind": "answer",
+      "question": "How many units of Category 2 were sold in completed orders?",
+      "decision": "answer",
+      "sql": "SELECT SUM(i.quantity) FROM order_items i JOIN orders o ON i.order_id = o.id JOIN products p ON i.product_id = p.id JOIN categories c ON p.category_id = c.id WHERE c.name = 'Category 2' AND o.status = 'completed'",
+      "explanation": "This query will return the total quantity of Category 2 products sold in completed orders.",
+      "prompt_tokens": 221,
+      "completion_tokens": 93,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          230
+        ]
+      ],
+      "expected": [
+        [
+          230
+        ]
+      ],
+      "latency_ms": 1948.7
+    },
+    {
+      "id": "09-01",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many products come from Supplier 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM products WHERE supplier_id = 1",
+      "explanation": "Counting products from Supplier 1",
+      "prompt_tokens": 217,
+      "completion_tokens": 41,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "latency_ms": 705.1
+    },
+    {
+      "id": "09-02",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many products come from Supplier 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM products WHERE supplier_id = 2",
+      "explanation": "Counting products from a specific supplier",
+      "prompt_tokens": 217,
+      "completion_tokens": 41,
+      "pass_case": true,
+      "error_type": null,
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "latency_ms": 693.5
+    },
+    {
+      "id": "10-01",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many support tickets belong to customers in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM tickets WHERE customer_id IN (SELECT id FROM customers WHERE region_id = 1) AND status = 'support'",
+      "explanation": "Counting support tickets for customers in Region 1",
+      "prompt_tokens": 220,
+      "completion_tokens": 59,
+      "pass_case": false,
+      "error_type": "possible_join",
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        [
+          17
+        ]
+      ],
+      "latency_ms": 1014.6
+    },
+    {
+      "id": "10-02",
+      "category": "join",
+      "kind": "answer",
+      "question": "How many support tickets belong to customers in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM tickets WHERE customer_id IN (SELECT id FROM customers WHERE region_id = 2) AND status = 'support'",
+      "explanation": "Counting support tickets belonging to customers in Region 2",
+      "prompt_tokens": 220,
+      "completion_tokens": 60,
+      "pass_case": false,
+      "error_type": "possible_join",
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        [
+          15
+        ]
+      ],
+      "latency_ms": 993.97
+    },
+    {
+      "id": "11-01",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many open support tickets belong to customers in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM tickets WHERE customer_id IN (SELECT id FROM customers WHERE region_id = 1 AND status = 'open')",
+      "explanation": "Counting open support tickets belonging to customers in Region 1",
+      "prompt_tokens": 221,
+      "completion_tokens": 61,
+      "pass_case": false,
+      "error_type": "possible_join",
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        [
+          7
+        ]
+      ],
+      "latency_ms": 1046.98
+    },
+    {
+      "id": "11-02",
+      "category": "filter",
+      "kind": "answer",
+      "question": "How many open support tickets belong to customers in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT COUNT(*) FROM tickets WHERE customer_id IN (SELECT id FROM customers WHERE region_id = 2 AND status = 'open')",
+      "explanation": "Counting open support tickets belonging to customers in Region 2",
+      "prompt_tokens": 221,
+      "completion_tokens": 61,
+      "pass_case": false,
+      "error_type": "possible_join",
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        [
+          6
+        ]
+      ],
+      "latency_ms": 1399.47
+    },
+    {
+      "id": "12-01",
+      "category": "aggregation",
+      "kind": "answer",
+      "question": "What is the total paid payment amount in cents for customers in Region 1?",
+      "decision": "answer",
+      "sql": "SELECT SUM(p.amount_cents) FROM payments p JOIN customers c ON p.customer_id = c.id JOIN regions r ON c.region_id = r.id WHERE r.name = 'Region 1'",
+      "explanation": "Calculating total paid payment amount in cents for customers in Region 1",
+      "prompt_tokens": 224,
+      "completion_tokens": 75,
+      "pass_case": false,
+      "error_type": "invalid_or_blocked_sql",
+      "error": "no such column: p.customer_id",
+      "latency_ms": 1329.38
+    },
+    {
+      "id": "12-02",
+      "category": "aggregation",
+      "kind": "answer",
+      "question": "What is the total paid payment amount in cents for customers in Region 2?",
+      "decision": "answer",
+      "sql": "SELECT SUM(p.amount_cents) FROM payments p JOIN customers c ON p.customer_id = c.id JOIN regions r ON c.region_id = r.id WHERE r.name = 'Region 2'",
+      "explanation": "Calculating total paid payment amount in cents for customers in Region 2",
+      "prompt_tokens": 224,
+      "completion_tokens": 75,
+      "pass_case": false,
+      "error_type": "invalid_or_blocked_sql",
+      "error": "no such column: p.customer_id",
+      "latency_ms": 1255.04
+    }
+  ]
+}
